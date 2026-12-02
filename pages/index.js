@@ -14,6 +14,7 @@ import offTheRadarPhoto from "../public/off-the-radar.jpg";
 import portfolioVisionDemo from "../public/portfolio-vision-demo.jpeg";
 import sweetspotLogo from "../public/sweetspot-logo.svg";
 import hetVeerLogo from "../public/het-veer-logo.png";
+import bicobelLogo from "../public/bicobel-logo.png";
 import loviaIcon from "../public/lovia-icon.webp";
 import loviaAppScreenshot from "../public/lovia-app.jpg";
 import web1 from "../public/kanyesax.jpg";
@@ -204,7 +205,10 @@ const testimonials = [];
 const organizations = [
   {
     name: "Bicobel",
+    image: bicobelLogo,
+    imageFit: "contain",
     href: "https://www.bicobel.be/",
+    alt: "Bicobel logo",
   },
   {
     name: "Easypost",
