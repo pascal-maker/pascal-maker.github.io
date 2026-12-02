@@ -70,7 +70,7 @@ const serviceCards = [
     title: "Websites & Landing Pages",
     description:
       "Focused pages for founders, creators, and small teams that need a clear offer, a sharp visual presentation, and a path to contact.",
-    tools: ["React", "Next.js", "SEO", "UX", "Conversion"],
+    tools: ["React", "Next.js", "WordPress", "SEO", "UX"],
     icon: HiOutlineGlobeAlt,
     iconWrapClass: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300",
   },
@@ -197,6 +197,14 @@ const proofOfWork = [
     description:
       "Building an energy contract checker for Belgian households. Upload a bill or enter your details to compare energy prices and standing charges across verified tariff cards, with estimated yearly and monthly savings, calculations and sources shown. Currently covering Flanders, with chat and voice for additional help.",
     href: "https://ask-karen.framer.website/",
+  },
+  {
+    title: "Triss Facility website",
+    label: "WordPress website",
+    description:
+      "Updated the company website during my time at Het Veer, working in WordPress with Codex to speed up content and layout changes.",
+    href: "https://trissfacility.klant.kastro.be/",
+    linkLabel: "Visit site →",
   },
 ];
 
@@ -737,7 +745,7 @@ export default function Home() {
                     <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
                       {item.href && (
                         <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-teal-700 hover:text-teal-900 dark:text-teal-300 dark:hover:text-teal-100">
-                          Live demo →
+                          {item.linkLabel || "Live demo →"}
                         </a>
                       )}
                       {item.companyHref && (
