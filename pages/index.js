@@ -142,10 +142,10 @@ const repositoryGraph = {
 
 const experienceItems = [
   {
-    period: "Nov 2026 – Present",
-    role: "AI Specialist",
-    organization: "Bicobel",
-    description: "Exploring the data behind the chocolate: building dashboards and artifacts, experimenting with data pipelines, and keeping a healthy balance of AI agents and hands-on work. Walking the production line to see where we can improve, then turning what I see into things that actually ship.",
+    period: "Oct 2026 – Present",
+    role: "AI Engineer",
+    organization: "Bicobel NV",
+    description: "Exploring the intersection of AI, data, and DBFACT at Bicobel. Building dashboards, automating business processes, creating internal tools and artifacts, and navigating the wonderful world of chocolate. Balancing orchestrating AI agents with walking the production floor to find where things can be improved. Turns out, a little too much chocolate is just about right.",
   },
   {
     period: "Sep 2026 – Oct 2026",
