@@ -141,6 +141,12 @@ const repositoryGraph = {
 
 const experienceItems = [
   {
+    period: "Nov 2026 – Present",
+    role: "AI Specialist",
+    organization: "Bicobel",
+    description: "Exploring the data behind the chocolate: building dashboards and artifacts, experimenting with data pipelines, and keeping a healthy balance of AI agents and hands-on work. Walking the production line to see where we can improve, then turning what I see into things that actually ship.",
+  },
+  {
     period: "Sep 2026 – Oct 2026",
     role: "AI Specialist",
     organization: "Het Veer",
@@ -196,6 +202,10 @@ const proofOfWork = [
 const testimonials = [];
 
 const organizations = [
+  {
+    name: "Bicobel",
+    href: "https://www.bicobel.be/",
+  },
   {
     name: "Easypost",
     image: easypostLogo,
