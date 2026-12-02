@@ -14,6 +14,7 @@ import offTheRadarPhoto from "../public/off-the-radar.jpg";
 import portfolioVisionDemo from "../public/portfolio-vision-demo.jpeg";
 import sweetspotLogo from "../public/sweetspot-logo.svg";
 import hetVeerLogo from "../public/het-veer-logo.png";
+import bicobelLogo from "../public/bicobel-logo.png";
 import loviaIcon from "../public/lovia-icon.webp";
 import loviaAppScreenshot from "../public/lovia-app.jpg";
 import web1 from "../public/kanyesax.jpg";
@@ -141,6 +142,12 @@ const repositoryGraph = {
 
 const experienceItems = [
   {
+    period: "Oct 2026 – Present",
+    role: "AI Engineer",
+    organization: "Bicobel NV",
+    description: "Exploring the intersection of AI, data, and DBFACT at Bicobel. Building dashboards, automating business processes, creating internal tools and artifacts, and navigating the wonderful world of chocolate. Balancing orchestrating AI agents with walking the production floor to find where things can be improved. Turns out, a little too much chocolate is just about right.",
+  },
+  {
     period: "Sep 2026 – Oct 2026",
     role: "AI Specialist",
     organization: "Het Veer",
@@ -196,6 +203,13 @@ const proofOfWork = [
 const testimonials = [];
 
 const organizations = [
+  {
+    name: "Bicobel",
+    image: bicobelLogo,
+    imageFit: "contain",
+    href: "https://www.bicobel.be/",
+    alt: "Bicobel logo",
+  },
   {
     name: "Easypost",
     image: easypostLogo,
