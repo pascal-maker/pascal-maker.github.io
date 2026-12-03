@@ -13,7 +13,6 @@ import {
   HiOutlineCpuChip,
   HiOutlineEye,
   HiOutlineGlobeAlt,
-  HiOutlineShare,
   HiXMark,
 } from "react-icons/hi2";
 import { SiGoodreads, SiHuggingface } from "react-icons/si";
@@ -28,6 +27,7 @@ import bicobelLogo from "../public/bicobel-logo.png";
 import loviaIcon from "../public/lovia-icon.webp";
 import fetusSegmentation from "../public/segmentfetus.jpg";
 import brainTumorDetection from "../public/braintumordetection.jpg";
+import repoMapPreview from "../public/repo-map.jpg";
 import repositoryGraphStats from "../public/knowledge-graphs/pascal-maker-repos-stats.json";
 
 const siteUrl = "https://pascal-maker.github.io/";
@@ -72,14 +72,13 @@ const workItems = [
     tags: ["Agents", "FastAPI", "Voice"],
   },
   {
-    title: "Repository knowledge graph",
-    label: "Developer tooling",
-    description: `An interactive map of three of my GitHub repositories: ${repositoryGraphStats.nodes.toLocaleString(
-      "en-US"
-    )} nodes and ${repositoryGraphStats.links.toLocaleString("en-US")} edges you can search and explore.`,
+    title: "Repository map",
+    label: "Built with Graphify",
+    description: `My GitHub as one interactive graph: ${repositoryGraphStats.repos} repositories, ${repositoryGraphStats.files} files and ${repositoryGraphStats.libraries} shared libraries. Click anything to see how it connects.`,
     href: "/knowledge-graphs/pascal-maker-repos.html",
-    icon: HiOutlineShare,
-    tags: ["Knowledge graphs", "Visualization"],
+    image: repoMapPreview,
+    alt: "Repository map: colored clusters of files per repository around shared libraries",
+    tags: ["Graphify", "Knowledge graphs", "Canvas"],
   },
   {
     title: "Triss Facility website",
