@@ -8,7 +8,10 @@ import { FaEnvelope, FaXTwitter } from "react-icons/fa6";
 import {
   HiArrowUpRight,
   HiBars3,
+  HiOutlineChartBar,
   HiOutlineChatBubbleLeftRight,
+  HiOutlineCpuChip,
+  HiOutlineEye,
   HiOutlineGlobeAlt,
   HiOutlineShare,
   HiXMark,
@@ -35,6 +38,7 @@ const formspreeFormId = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || "formspree-
 
 const navigationItems = [
   { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
@@ -113,6 +117,33 @@ const workItems = [
     image: fetusSegmentation,
     alt: "Fetus segmentation masks on ultrasound images",
     tags: ["Segmentation", "Meta"],
+  },
+];
+
+const services = [
+  {
+    title: "AI agents & automation",
+    description: "Agents and workflow automation that take repetitive work off a team's plate, from internal tools to voice and chat assistants.",
+    tools: "Claude Code · Codex · MCP · Python · FastAPI",
+    icon: HiOutlineCpuChip,
+  },
+  {
+    title: "Dashboards & data",
+    description: "Dashboards, KPI reporting and data flows that turn ERP and production data into decisions people can act on.",
+    tools: "Python · SQL · ERP data · KPI reporting",
+    icon: HiOutlineChartBar,
+  },
+  {
+    title: "Computer vision prototypes",
+    description: "Fast proofs of concept for detection and segmentation that show whether a vision idea holds up on real footage.",
+    tools: "YOLOv8 · SAM 2 · OpenCV · Roboflow",
+    icon: HiOutlineEye,
+  },
+  {
+    title: "Websites",
+    description: "Focused sites and landing pages that explain what you do clearly and give people an easy way to get in touch.",
+    tools: "Next.js · React · WordPress",
+    icon: HiOutlineGlobeAlt,
   },
 ];
 
@@ -500,7 +531,30 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="experience" className="scroll-mt-20 bg-gray-50 py-20 dark:bg-gray-900/50">
+          <section id="services" className="scroll-mt-20 bg-gray-50 py-20 dark:bg-gray-900/50">
+            <div className={container}>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <h2 className={sectionTitle}>Services</h2>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Available for side projects alongside my role at Bicobel.</p>
+              </div>
+              <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 dark:border-gray-800 dark:bg-gray-800 sm:grid-cols-2">
+                {services.map((service) => (
+                  <div key={service.title} className="bg-white p-6 dark:bg-gray-950">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-lg text-teal-700 dark:bg-teal-950 dark:text-teal-300">
+                        <service.icon aria-hidden="true" />
+                      </span>
+                      <h3 className="font-semibold text-gray-950 dark:text-white">{service.title}</h3>
+                    </div>
+                    <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">{service.description}</p>
+                    <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">{service.tools}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="experience" className="scroll-mt-20 py-20">
             <div className={container}>
               <h2 className={sectionTitle}>Experience</h2>
               <ol className="mt-10 divide-y divide-gray-200 dark:divide-gray-800">
@@ -534,22 +588,20 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="about" className={`${container} scroll-mt-20 py-20`}>
-            <div className="grid gap-8 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-16">
-              <h2 className={sectionTitle}>About</h2>
-              <div className="max-w-2xl space-y-5 leading-7 text-gray-600 dark:text-gray-300">
-                <p>
-                  I studied Creative Technology &amp; AI at Howest and Public Administration at Ghent University. My strongest work is turning early
-                  ideas into concrete prototypes that can be shown, tested and improved, and then explaining them clearly to the people who use them.
-                </p>
-                <p>
-                  Outside of work I follow startups, macroeconomics and calisthenics, and I helped organize Off the Radar, one of the biggest
-                  invite-only AI events in Belgium.
-                </p>
-                <p className="rounded-lg border border-gray-200 px-4 py-3 text-sm dark:border-gray-800">
-                  <span className="font-semibold text-gray-950 dark:text-white">Open to side projects:</span> computer-vision proofs of concept, AI
-                  integrations and focused websites.
-                </p>
+          <section id="about" className="scroll-mt-20 border-t border-gray-100 py-20 dark:border-gray-900">
+            <div className={container}>
+              <div className="grid gap-8 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-16">
+                <h2 className={sectionTitle}>About</h2>
+                <div className="max-w-2xl space-y-5 leading-7 text-gray-600 dark:text-gray-300">
+                  <p>
+                    I studied Creative Technology &amp; AI at Howest and Public Administration at Ghent University. My strongest work is turning early
+                    ideas into concrete prototypes that can be shown, tested and improved, and then explaining them clearly to the people who use them.
+                  </p>
+                  <p>
+                    Outside of work I follow startups, macroeconomics and calisthenics, and I helped organize Off the Radar, one of the biggest
+                    invite-only AI events in Belgium.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
