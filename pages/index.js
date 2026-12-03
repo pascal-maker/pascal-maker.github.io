@@ -40,6 +40,7 @@ const navigationItems = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
@@ -146,6 +147,41 @@ const services = [
   },
 ];
 
+const skillGroups = [
+  {
+    title: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "SQL", "Bash", "C#", "Swift"],
+  },
+  {
+    title: "Agent frameworks",
+    items: ["OpenAI Agents SDK", "PydanticAI", "Agno", "smolagents", "Microsoft AutoGen", "LangChain", "Langflow", "Agentarium", "Vercel AI SDK", "Mem0"],
+  },
+  {
+    title: "LLMs & local inference",
+    items: ["OpenAI GPT", "Anthropic Claude", "Google Gemini", "Qwen", "Gemma", "DeepSeek", "Mistral", "Ollama", "llama.cpp", "MLX", "Hugging Face Transformers"],
+  },
+  {
+    title: "Agent tooling & evals",
+    items: ["Claude Code (subagents)", "OpenAI Codex", "MCP", "A2A", "Langfuse", "Browserbase", "Perplexity API", "pytest", "Graphify"],
+  },
+  {
+    title: "Computer vision & ML",
+    items: ["PyTorch", "YOLOv8 / Ultralytics", "SAM 2", "OpenCV", "MediaPipe", "EasyOCR", "Roboflow", "Label Studio", "ClearML", "scikit-learn", "spaCy", "sentence-transformers"],
+  },
+  {
+    title: "Apps & APIs",
+    items: ["FastAPI", "Flask", "Pydantic", "Gradio", "Streamlit", "Next.js", "React", "Vite", "Tailwind CSS", "WordPress", "Framer"],
+  },
+  {
+    title: "Data",
+    items: ["pandas", "Matplotlib", "Plotly", "PostgreSQL / pgvector", "Redis", "SQLite", "Knowledge graphs", "KPI dashboards"],
+  },
+  {
+    title: "Infrastructure",
+    items: ["Docker", "Git", "GitHub Actions", "Hugging Face Spaces", "GCP", "Firebase", "Raspberry Pi"],
+  },
+];
+
 const experienceItems = [
   {
     period: "Oct 2026 – Present",
@@ -217,7 +253,7 @@ const personJsonLd = {
   email: `mailto:${email}`,
   mainEntityOfPage: siteUrl,
   sameAs: socialLinks.filter((link) => link.label !== "Email").map((link) => link.href),
-  knowsAbout: ["Artificial Intelligence", "AI Agents", "Automation", "Computer Vision", "Dashboards", "YOLOv8", "Next.js"],
+  knowsAbout: ["Artificial Intelligence", "AI Agents", "OpenAI Agents SDK", "PydanticAI", "Model Context Protocol", "Automation", "Computer Vision", "YOLOv8", "SAM 2", "FastAPI", "Next.js", "Dashboards"],
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Howest University of Applied Sciences",
@@ -584,6 +620,37 @@ export default function Home() {
                   </li>
                 ))}
               </ol>
+            </div>
+          </section>
+
+          <section id="skills" className="scroll-mt-20 bg-gray-50 py-20 dark:bg-gray-900/50">
+            <div className={container}>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <h2 className={sectionTitle}>Skills &amp; stack</h2>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Pulled from the code in my repos.{" "}
+                  <a href="/knowledge-graphs/pascal-maker-repos.html" className="font-medium text-teal-700 hover:text-teal-900 dark:text-teal-300 dark:hover:text-teal-100">
+                    Explore them in the repository map →
+                  </a>
+                </p>
+              </div>
+              <div className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+                {skillGroups.map((group) => (
+                  <div key={group.title}>
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">{group.title}</h3>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {group.items.map((item) => (
+                        <li
+                          key={item}
+                          className="rounded-md border border-gray-200 bg-white px-2.5 py-1 text-sm text-gray-700 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-300"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
 
