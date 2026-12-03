@@ -169,14 +169,18 @@ story.append(project("Computer Vision Sports Analytics", "Personal project · 20
 
 story += section("TECHNICAL SKILLS")
 for label, text in [
-    ("Languages", "Python, JavaScript/TypeScript, C#, Swift"),
-    ("AI / ML", "LLM agents, multi-agent systems, computer vision, YOLOv8, SAM-2, multimodal AI, image "
-                "segmentation"),
-    ("Frameworks", "FastAPI, Next.js, React, Streamlit, Gradio, PydanticAI, Agno, Chainlit, Mastra"),
-    ("Data / Integration", "REST APIs, MCP, A2A, RDF/SPARQL, knowledge graphs, PostgreSQL/pgvector, Redis, "
-                           "MySQL, dashboards and KPI reporting"),
-    ("Tools", "Git, GitHub, Docker, GCP, Firebase, Hugging Face, Label Studio, Claude Code (subagents), "
-              "Codex, Framer"),
+    ("Languages", "Python, TypeScript/JavaScript, SQL, Bash, C#, Swift"),
+    ("Agent frameworks", "OpenAI Agents SDK, PydanticAI, Agno, smolagents, Microsoft AutoGen, LangChain, "
+                         "Langflow, Vercel AI SDK, Mem0, Chainlit, Mastra"),
+    ("LLMs / Inference", "OpenAI, Claude, Gemini, Qwen, Gemma, DeepSeek, Mistral, Ollama, llama.cpp, MLX, "
+                         "Hugging Face Transformers"),
+    ("Agent tooling", "Claude Code (subagents), Codex, MCP, A2A, Langfuse, Browserbase, Perplexity API, pytest"),
+    ("Computer vision / ML", "PyTorch, YOLOv8/Ultralytics, SAM 2, OpenCV, MediaPipe, EasyOCR, Roboflow, "
+                             "Label Studio, ClearML, scikit-learn, spaCy"),
+    ("Apps / APIs", "FastAPI, Flask, Pydantic, Gradio, Streamlit, Next.js, React, Vite, Tailwind, WordPress, "
+                    "Framer"),
+    ("Data / Infra", "pandas, Plotly, PostgreSQL/pgvector, Redis, SQLite, RDF/SPARQL, knowledge graphs, "
+                     "KPI dashboards, Docker, GitHub Actions, GCP, Firebase, Hugging Face Spaces"),
 ]:
     story.append(Paragraph(f'<font name="Carlito-Bold">{label}:</font> {text}', body_s))
     story.append(Spacer(1, 1.5))
