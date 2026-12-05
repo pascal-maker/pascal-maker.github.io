@@ -40,7 +40,7 @@ const navigationItems = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
+  { label: "Stack", href: "#skills" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
@@ -623,8 +623,8 @@ export default function Home() {
                   <li key={`${item.organization}-${item.period}`} className="grid gap-3 py-7 first:pt-0 last:pb-0 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8">
                     <p className="text-sm text-gray-500 dark:text-gray-400 sm:pt-1">{item.period}</p>
                     <div className="flex gap-4">
-                      <div className="relative mt-0.5 h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-800">
-                        <Image src={item.logo} fill style={{ objectFit: "contain" }} className={item.logoFill ? "" : "p-1"} alt={`${item.organization} logo`} sizes="2.75rem" />
+                      <div className={`relative mt-0.5 h-11 w-16 shrink-0 overflow-hidden rounded-lg border ${item.logoFill ? "border-black bg-black" : "border-gray-200 bg-white dark:border-gray-800"}`}>
+                        <Image src={item.logo} fill style={{ objectFit: "contain" }} className={item.logoFill ? "" : "p-1.5"} alt={`${item.organization} logo`} sizes="4rem" />
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-950 dark:text-white">
