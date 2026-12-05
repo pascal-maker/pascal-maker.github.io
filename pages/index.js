@@ -211,7 +211,8 @@ const experienceItems = [
     role: "AI Intern",
     organization: "EasyPost Belgium",
     logo: easypostLogo,
-    description: "Developed a computer-vision anomaly-detection system for a logistics line that is still used to collect new data and flag issues.",
+    description:
+      "Built Postman Detective, a computer-vision system that flags irregularities on a logistics line. It is still used every month: the team has retrained it on newer data, expanded its reporting and now runs it across all customers in a single day, and it also supplies data for a new project.",
   },
   {
     period: "2021 – 2024",
