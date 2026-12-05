@@ -16,8 +16,9 @@ import {
 } from "react-icons/hi2";
 import { SiGoodreads, SiHuggingface } from "react-icons/si";
 
-import portrait from "../public/valencia.jpg";
+import portrait from "../public/pascal-portrait.jpg";
 import easypostLogo from "../public/easypost-logo.svg";
+import offTheRadarLogo from "../public/off-the-radar-logo.svg";
 import portfolioVisionDemo from "../public/portfolio-vision-demo.jpeg";
 import sweetspotLogo from "../public/sweetspot-logo.svg";
 import hetVeerLogo from "../public/het-veer-logo.png";
@@ -62,10 +63,11 @@ const organizations = [
   { name: "EasyPost", image: easypostLogo, href: "https://www.easypost.eu/nl-BE", size: "h-9" },
 ];
 
-function OffTheRadarMark({ className = "" }) {
+function OffTheRadarMark() {
   return (
-    <span className={`font-mono font-bold uppercase tracking-[0.2em] text-gray-900 ${className}`}>
-      Off the Radar
+    <span className="flex items-center gap-2.5">
+      <Image src={offTheRadarLogo} alt="" className="h-9 w-9 rounded-md" />
+      <span className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-gray-900">Off the Radar</span>
     </span>
   );
 }
@@ -202,7 +204,8 @@ const experienceItems = [
     period: "Jun 2026",
     role: "Volunteer",
     organization: "Off the Radar",
-    monogram: "OTR",
+    logo: offTheRadarLogo,
+    logoFill: true,
     description:
       "Helped organize an invitation-only AI gathering in Brussels end to end, with speakers from Anthropic, OpenAI, Mistral, Google DeepMind, AWS and ElevenLabs.",
   },
@@ -226,9 +229,9 @@ const experienceItems = [
     organization: "Lovia",
     logo: loviaIcon,
     description:
-      "Founded and bootstrapped Lovia, an Android and iOS app for meeting students, covering UX, beta testing, GDPR and MVP validation.",
+      "Founded and bootstrapped Lovia, an Android and iOS app for meeting students, covering UX, beta testing, GDPR and MVP validation. The app has since been taken off the stores, but the original Android build is still archived on APKPure.",
     href: "https://apkpure.com/lovia/com.lovialove",
-    linkLabel: "View on APKPure",
+    linkLabel: "See the archived Android build",
   },
 ];
 
@@ -248,7 +251,7 @@ const personJsonLd = {
   jobTitle: "AI Engineer",
   worksFor: { "@type": "Organization", name: "Bicobel NV", url: "https://www.bicobel.be/" },
   url: siteUrl,
-  image: `${siteUrl}valencia.jpg`,
+  image: `${siteUrl}pascal-portrait.jpg`,
   email: `mailto:${email}`,
   mainEntityOfPage: siteUrl,
   sameAs: socialLinks.filter((link) => link.label !== "Email").map((link) => link.href),
@@ -549,7 +552,7 @@ export default function Home() {
                     {organization.image ? (
                       <Image src={organization.image} alt={`${organization.name} logo`} className={`${organization.size} w-auto`} />
                     ) : (
-                      <OffTheRadarMark className="text-sm" />
+                      <OffTheRadarMark />
                     )}
                   </a>
                 ))}
@@ -622,18 +625,9 @@ export default function Home() {
                   <li key={`${item.organization}-${item.period}`} className="grid gap-3 py-7 first:pt-0 last:pb-0 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8">
                     <p className="text-sm text-gray-500 dark:text-gray-400 sm:pt-1">{item.period}</p>
                     <div className="flex gap-4">
-                      {item.logo ? (
-                        <div className="relative mt-0.5 h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-800">
-                          <Image src={item.logo} fill style={{ objectFit: "contain" }} className="p-1" alt={`${item.organization} logo`} sizes="2.75rem" />
-                        </div>
-                      ) : (
-                        <div
-                          aria-hidden="true"
-                          className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gray-950 font-mono text-[0.65rem] font-bold tracking-wider text-lime-400"
-                        >
-                          {item.monogram}
-                        </div>
-                      )}
+                      <div className="relative mt-0.5 h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-800">
+                        <Image src={item.logo} fill style={{ objectFit: "contain" }} className={item.logoFill ? "" : "p-1"} alt={`${item.organization} logo`} sizes="2.75rem" />
+                      </div>
                       <div>
                         <h3 className="font-semibold text-gray-950 dark:text-white">
                           {item.role} <span className="font-normal text-gray-500 dark:text-gray-400">· {item.organization}</span>

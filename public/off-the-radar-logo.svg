@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>Off the Radar</title>
+  <rect width="200" height="200" fill="#000"/>
+  <g fill="#9be340">
+    <rect x="93" y="14" width="14" height="172"/>
+    <rect x="93" y="14" width="14" height="172" transform="rotate(90 100 100)"/>
+    <rect x="93" y="14" width="14" height="172" transform="rotate(45 100 100)"/>
+    <rect x="93" y="14" width="14" height="172" transform="rotate(-45 100 100)"/>
+  </g>
+  <polygon fill="#000" points="106.5,84.3 115.7,93.5 115.7,106.5 106.5,115.7 93.5,115.7 84.3,106.5 84.3,93.5 93.5,84.3"/>
+  <polygon fill="#9be340" points="104.6,88.9 111.1,95.4 111.1,104.6 104.6,111.1 95.4,111.1 88.9,104.6 88.9,95.4 95.4,88.9"/>
+</svg>
