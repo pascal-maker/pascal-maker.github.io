@@ -24,7 +24,6 @@ import sweetspotLogo from "../public/sweetspot-logo.svg";
 import hetVeerLogo from "../public/het-veer-logo.png";
 import bicobelLogo from "../public/bicobel-logo.png";
 import loviaIcon from "../public/lovia-icon.webp";
-import fetusSegmentation from "../public/segmentfetus.jpg";
 import brainTumorDetection from "../public/braintumordetection.jpg";
 import repoMapPreview from "../public/repo-map.jpg";
 import karenPreview from "../public/karen-preview.jpg";
@@ -41,7 +40,7 @@ const navigationItems = [
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
+  { label: "Stack", href: "#skills" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
@@ -121,15 +120,6 @@ const workItems = [
     image: brainTumorDetection,
     alt: "Brain tumor detection model output on MRI scans",
     tags: ["YOLOv8", "SAM 2", "Hugging Face"],
-  },
-  {
-    title: "Fetus segmentation",
-    label: "Computer vision",
-    description: "A segmentation workflow on ultrasound images, built while learning Meta's segmentation models.",
-    href: "https://www.linkedin.com/posts/pascal-musabyimana-573b66178_meta-computervision-segmentation-activity-7169017148386840576-4GCh",
-    image: fetusSegmentation,
-    alt: "Fetus segmentation masks on ultrasound images",
-    tags: ["Segmentation", "Meta"],
   },
 ];
 
@@ -307,7 +297,7 @@ function SocialIcons({ className = "" }) {
   );
 }
 
-function WorkCard({ item }) {
+function WorkCard({ item, className = "", wide = false }) {
   const media = item.video ? (
     <video
       controls
@@ -328,8 +318,8 @@ function WorkCard({ item }) {
   );
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-colors hover:border-teal-500 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-teal-400">
-      <div className="relative aspect-[2/1] overflow-hidden bg-gray-100 dark:bg-gray-800">{media}</div>
+    <article className={`group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-colors hover:border-teal-500 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-teal-400 ${className}`}>
+      <div className={`relative aspect-[2/1] overflow-hidden bg-gray-100 dark:bg-gray-800 ${wide ? "sm:aspect-[3/1] lg:aspect-[2/1]" : ""}`}>{media}</div>
       <a href={item.href} {...externalProps(item.href)} className="flex flex-1 flex-col p-5">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">{item.label}</p>
         <h3 className="mt-2 flex items-start justify-between gap-3 text-lg font-semibold text-gray-950 dark:text-white">
@@ -563,10 +553,18 @@ export default function Home() {
           <section id="work" className={`${container} scroll-mt-20 py-20`}>
             <h2 className={sectionTitle}>Selected work</h2>
             <p className="mt-3 max-w-2xl text-gray-600 dark:text-gray-300">Agents, tooling, websites and computer-vision prototypes, from live products to writeups.</p>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {workItems.map((item) => (
-                <WorkCard key={item.title} item={item} />
-              ))}
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+              {workItems.map((item, index) => {
+                const spansTabletRow = index === workItems.length - 1 && workItems.length % 2 === 1;
+                return (
+                  <WorkCard
+                    key={item.title}
+                    item={item}
+                    wide={spansTabletRow}
+                    className={index < 3 ? "lg:col-span-2" : `lg:col-span-3 ${spansTabletRow ? "sm:col-span-2" : ""}`}
+                  />
+                );
+              })}
             </div>
           </section>
 
@@ -625,8 +623,8 @@ export default function Home() {
                   <li key={`${item.organization}-${item.period}`} className="grid gap-3 py-7 first:pt-0 last:pb-0 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-8">
                     <p className="text-sm text-gray-500 dark:text-gray-400 sm:pt-1">{item.period}</p>
                     <div className="flex gap-4">
-                      <div className="relative mt-0.5 h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-800">
-                        <Image src={item.logo} fill style={{ objectFit: "contain" }} className={item.logoFill ? "" : "p-1"} alt={`${item.organization} logo`} sizes="2.75rem" />
+                      <div className={`relative mt-0.5 h-11 w-16 shrink-0 overflow-hidden rounded-lg border ${item.logoFill ? "border-black bg-black" : "border-gray-200 bg-white dark:border-gray-800"}`}>
+                        <Image src={item.logo} fill style={{ objectFit: "contain" }} className={item.logoFill ? "" : "p-1.5"} alt={`${item.organization} logo`} sizes="4rem" />
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-950 dark:text-white">
