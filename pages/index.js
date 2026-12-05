@@ -79,7 +79,7 @@ const workItems = [
       "A Dutch voice and chat assistant that checks Belgian household energy contracts: upload a bill, compare verified tariffs and see estimated savings with sources.",
     href: "https://ask-karen.framer.website/",
     image: karenPreview,
-    alt: "Karen answering how to check an energy contract, step by step with linked sources",
+    alt: "Karen's start screen: a greeting, today's wholesale electricity price and suggested questions",
     tags: ["Agents", "FastAPI", "Voice"],
     cta: "Try Karen live",
   },
