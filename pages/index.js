@@ -9,7 +9,6 @@ import {
   HiArrowUpRight,
   HiBars3,
   HiOutlineChartBar,
-  HiOutlineChatBubbleLeftRight,
   HiOutlineCpuChip,
   HiOutlineEye,
   HiOutlineGlobeAlt,
@@ -17,9 +16,9 @@ import {
 } from "react-icons/hi2";
 import { SiGoodreads, SiHuggingface } from "react-icons/si";
 
-import portrait from "../public/valencia.jpg";
-import easypostLogo from "../public/0x0.png";
-import offTheRadarPhoto from "../public/off-the-radar.jpg";
+import portrait from "../public/pascal-portrait.jpg";
+import easypostLogo from "../public/easypost-logo.svg";
+import offTheRadarLogo from "../public/off-the-radar-logo.svg";
 import portfolioVisionDemo from "../public/portfolio-vision-demo.jpeg";
 import sweetspotLogo from "../public/sweetspot-logo.svg";
 import hetVeerLogo from "../public/het-veer-logo.png";
@@ -28,6 +27,8 @@ import loviaIcon from "../public/lovia-icon.webp";
 import fetusSegmentation from "../public/segmentfetus.jpg";
 import brainTumorDetection from "../public/braintumordetection.jpg";
 import repoMapPreview from "../public/repo-map.jpg";
+import karenPreview from "../public/karen-preview.jpg";
+import trissPreview from "../public/triss-preview.jpg";
 import repositoryGraphStats from "../public/knowledge-graphs/pascal-maker-repos-stats.json";
 
 const siteUrl = "https://pascal-maker.github.io/";
@@ -55,12 +56,21 @@ const socialLinks = [
 ];
 
 const organizations = [
-  { name: "Bicobel", image: bicobelLogo, href: "https://www.bicobel.be/" },
-  { name: "Het Veer", image: hetVeerLogo, href: "https://www.het-veer.be/" },
-  { name: "Off the Radar", image: offTheRadarPhoto, href: "https://off-the-radar.com/", cover: true },
-  { name: "Sweetspot", image: sweetspotLogo, href: "https://sweetspotexperts.com/" },
-  { name: "EasyPost", image: easypostLogo, href: "https://www.easypost.eu/nl-BE" },
+  { name: "Bicobel", image: bicobelLogo, href: "https://www.bicobel.be/", size: "h-12" },
+  { name: "Het Veer", image: hetVeerLogo, href: "https://www.het-veer.be/", size: "h-10" },
+  { name: "Off the Radar", href: "https://off-the-radar.com/" },
+  { name: "Sweetspot", image: sweetspotLogo, href: "https://sweetspotexperts.com/", size: "h-11" },
+  { name: "EasyPost", image: easypostLogo, href: "https://www.easypost.eu/nl-BE", size: "h-9" },
 ];
+
+function OffTheRadarMark() {
+  return (
+    <span className="flex items-center gap-2.5">
+      <Image src={offTheRadarLogo} alt="" className="h-9 w-9 rounded-md" />
+      <span className="font-mono text-sm font-bold uppercase tracking-[0.2em] text-gray-900">Off the Radar</span>
+    </span>
+  );
+}
 
 const workItems = [
   {
@@ -69,8 +79,10 @@ const workItems = [
     description:
       "A Dutch voice and chat assistant that checks Belgian household energy contracts: upload a bill, compare verified tariffs and see estimated savings with sources.",
     href: "https://ask-karen.framer.website/",
-    icon: HiOutlineChatBubbleLeftRight,
+    image: karenPreview,
+    alt: "Karen answering how to check an energy contract, step by step with linked sources",
     tags: ["Agents", "FastAPI", "Voice"],
+    cta: "Try Karen live",
   },
   {
     title: "Repository map",
@@ -86,7 +98,8 @@ const workItems = [
     label: "WordPress",
     description: "Updated the company website during my time at Het Veer, working in WordPress with Codex to speed up content and layout changes.",
     href: "https://trissfacility.klant.kastro.be/",
-    icon: HiOutlineGlobeAlt,
+    image: trissPreview,
+    alt: "Triss Facility homepage: housing, facilities and knowledge network within Groep Het Veer",
     tags: ["WordPress", "Codex"],
   },
   {
@@ -149,37 +162,25 @@ const services = [
 
 const skillGroups = [
   {
-    title: "Languages",
-    items: ["Python", "TypeScript", "JavaScript", "SQL", "Bash", "C#", "Swift"],
+    title: "AI & agents",
+    items: ["Claude Code", "OpenAI Agents SDK", "PydanticAI", "MCP", "Langfuse", "Ollama"],
   },
   {
-    title: "Agent frameworks",
-    items: ["OpenAI Agents SDK", "PydanticAI", "Agno", "smolagents", "Microsoft AutoGen", "LangChain", "Langflow", "Agentarium", "Vercel AI SDK", "Mem0"],
+    title: "Computer vision",
+    items: ["PyTorch", "YOLOv8", "SAM 2", "OpenCV"],
   },
   {
-    title: "LLMs & local inference",
-    items: ["OpenAI GPT", "Anthropic Claude", "Google Gemini", "Qwen", "Gemma", "DeepSeek", "Mistral", "Ollama", "llama.cpp", "MLX", "Hugging Face Transformers"],
+    title: "Build & ship",
+    items: ["Python", "TypeScript", "SQL", "FastAPI", "Next.js", "Docker"],
   },
-  {
-    title: "Agent tooling & evals",
-    items: ["Claude Code (subagents)", "OpenAI Codex", "MCP", "A2A", "Langfuse", "Browserbase", "Perplexity API", "pytest", "Graphify"],
-  },
-  {
-    title: "Computer vision & ML",
-    items: ["PyTorch", "YOLOv8 / Ultralytics", "SAM 2", "OpenCV", "MediaPipe", "EasyOCR", "Roboflow", "Label Studio", "ClearML", "scikit-learn", "spaCy", "sentence-transformers"],
-  },
-  {
-    title: "Apps & APIs",
-    items: ["FastAPI", "Flask", "Pydantic", "Gradio", "Streamlit", "Next.js", "React", "Vite", "Tailwind CSS", "WordPress", "Framer"],
-  },
-  {
-    title: "Data",
-    items: ["pandas", "Matplotlib", "Plotly", "PostgreSQL / pgvector", "Redis", "SQLite", "Knowledge graphs", "KPI dashboards"],
-  },
-  {
-    title: "Infrastructure",
-    items: ["Docker", "Git", "GitHub Actions", "Hugging Face Spaces", "GCP", "Firebase", "Raspberry Pi"],
-  },
+];
+
+const alsoUsed = ["LangChain", "AutoGen", "smolagents", "Agno", "Gemini", "llama.cpp", "MLX", "Gradio", "Streamlit", "PostgreSQL", "WordPress"];
+
+const workSteps = [
+  { title: "Intro call", description: "20 minutes. You explain the problem and I tell you honestly whether AI is the right tool for it." },
+  { title: "Clear scope", description: "We agree on one concrete deliverable, so you know exactly what you get before I start." },
+  { title: "Prototype first", description: "You get something you can click through early, and we improve it based on real use." },
 ];
 
 const experienceItems = [
@@ -189,7 +190,7 @@ const experienceItems = [
     organization: "Bicobel NV",
     logo: bicobelLogo,
     description:
-      "Exploring the intersection of AI, data and DBFACT. Building dashboards, automating business processes and creating internal tools, balancing orchestrating AI agents with walking the production floor to find where things can improve. Turns out, a little too much chocolate is just about right.",
+      "Exploring the intersection of AI, data and our DBFACT ERP system. Building dashboards, automating business processes and creating internal tools, balancing orchestrating AI agents with walking the production floor to find where things can improve. Turns out, a little too much chocolate is just about right.",
   },
   {
     period: "Sep 2026 – Oct 2026",
@@ -203,7 +204,8 @@ const experienceItems = [
     period: "Jun 2026",
     role: "Volunteer",
     organization: "Off the Radar",
-    logo: offTheRadarPhoto,
+    logo: offTheRadarLogo,
+    logoFill: true,
     description:
       "Helped organize an invitation-only AI gathering in Brussels end to end, with speakers from Anthropic, OpenAI, Mistral, Google DeepMind, AWS and ElevenLabs.",
   },
@@ -227,9 +229,9 @@ const experienceItems = [
     organization: "Lovia",
     logo: loviaIcon,
     description:
-      "Founded and bootstrapped Lovia, an Android and iOS app for meeting students, covering UX, beta testing, GDPR and MVP validation.",
+      "Founded and bootstrapped Lovia, an Android and iOS app for meeting students, covering UX, beta testing, GDPR and MVP validation. The app has since been taken off the stores, but the original Android build is still archived on APKPure.",
     href: "https://apkpure.com/lovia/com.lovialove",
-    linkLabel: "View on APKPure",
+    linkLabel: "See the archived Android build",
   },
 ];
 
@@ -249,7 +251,7 @@ const personJsonLd = {
   jobTitle: "AI Engineer",
   worksFor: { "@type": "Organization", name: "Bicobel NV", url: "https://www.bicobel.be/" },
   url: siteUrl,
-  image: `${siteUrl}valencia.jpg`,
+  image: `${siteUrl}pascal-portrait.jpg`,
   email: `mailto:${email}`,
   mainEntityOfPage: siteUrl,
   sameAs: socialLinks.filter((link) => link.label !== "Email").map((link) => link.href),
@@ -335,6 +337,11 @@ function WorkCard({ item }) {
           <HiArrowUpRight className="mt-1 shrink-0 text-base text-gray-400 transition-colors group-hover:text-teal-700 dark:group-hover:text-teal-300" aria-hidden="true" />
         </h3>
         <p className="mt-2 flex-1 text-sm leading-6 text-gray-600 dark:text-gray-300">{item.description}</p>
+        {item.cta && (
+          <span className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-2 text-sm font-semibold text-white transition-colors group-hover:bg-teal-700">
+            {item.cta} <HiArrowUpRight aria-hidden="true" />
+          </span>
+        )}
         <p className="mt-4 text-xs text-gray-500 dark:text-gray-400">{item.tags.join(" · ")}</p>
       </a>
     </article>
@@ -531,7 +538,7 @@ export default function Home() {
           <section aria-label="Companies I worked with" className="border-y border-gray-100 py-8 dark:border-gray-900">
             <div className={container}>
               <p className="text-center text-xs font-medium uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">Worked with</p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 sm:gap-x-14">
                 {organizations.map((organization) => (
                   <a
                     key={organization.name}
@@ -540,16 +547,13 @@ export default function Home() {
                     rel="noopener noreferrer"
                     aria-label={organization.name}
                     title={organization.name}
-                    className="relative block h-14 w-28 overflow-hidden rounded-lg border border-gray-200 bg-white opacity-70 grayscale transition hover:border-teal-500 hover:opacity-100 hover:grayscale-0 dark:border-gray-800 dark:opacity-80"
+                    className="flex h-14 items-center opacity-80 transition hover:opacity-100 dark:rounded-lg dark:bg-white dark:px-4 dark:opacity-100"
                   >
-                    <Image
-                      src={organization.image}
-                      fill
-                      style={{ objectFit: organization.cover ? "cover" : "contain" }}
-                      className={organization.cover ? "" : "p-2"}
-                      alt={`${organization.name} logo`}
-                      sizes="7rem"
-                    />
+                    {organization.image ? (
+                      <Image src={organization.image} alt={`${organization.name} logo`} className={`${organization.size} w-auto`} />
+                    ) : (
+                      <OffTheRadarMark />
+                    )}
                   </a>
                 ))}
               </div>
@@ -570,7 +574,9 @@ export default function Home() {
             <div className={container}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <h2 className={sectionTitle}>Services</h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Available for side projects alongside my role at Bicobel.</p>
+                <p className="max-w-md text-sm text-gray-500 dark:text-gray-400 sm:text-right">
+                  For SMEs and teams that want to try AI on a real problem. Available for side projects alongside my role at Bicobel.
+                </p>
               </div>
               <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 dark:border-gray-800 dark:bg-gray-800 sm:grid-cols-2">
                 {services.map((service) => (
@@ -586,6 +592,28 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+              <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">How we&apos;d work together</h3>
+                  <ol className="mt-5 grid gap-6 sm:grid-cols-3">
+                    {workSteps.map((step, index) => (
+                      <li key={step.title}>
+                        <p className="flex items-center gap-2 font-semibold text-gray-950 dark:text-white">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-600 text-xs text-white">{index + 1}</span>
+                          {step.title}
+                        </p>
+                        <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">{step.description}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <a
+                  href={`mailto:${email}?subject=${encodeURIComponent("Intro call")}`}
+                  className="inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-700"
+                >
+                  Book a 20-min intro call <HiArrowUpRight aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </section>
 
@@ -598,7 +626,7 @@ export default function Home() {
                     <p className="text-sm text-gray-500 dark:text-gray-400 sm:pt-1">{item.period}</p>
                     <div className="flex gap-4">
                       <div className="relative mt-0.5 h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-800">
-                        <Image src={item.logo} fill style={{ objectFit: "contain" }} className="p-1" alt={`${item.organization} logo`} sizes="2.75rem" />
+                        <Image src={item.logo} fill style={{ objectFit: "contain" }} className={item.logoFill ? "" : "p-1"} alt={`${item.organization} logo`} sizes="2.75rem" />
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-950 dark:text-white">
@@ -626,15 +654,12 @@ export default function Home() {
           <section id="skills" className="scroll-mt-20 bg-gray-50 py-20 dark:bg-gray-900/50">
             <div className={container}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <h2 className={sectionTitle}>Skills &amp; stack</h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  Pulled from the code in my repos.{" "}
-                  <a href="/knowledge-graphs/pascal-maker-repos.html" className="font-medium text-teal-700 hover:text-teal-900 dark:text-teal-300 dark:hover:text-teal-100">
-                    Explore them in the repository map →
-                  </a>
-                </p>
+                <h2 className={sectionTitle}>Core stack</h2>
+                <a href="/knowledge-graphs/pascal-maker-repos.html" className="text-sm font-medium text-teal-700 hover:text-teal-900 dark:text-teal-300 dark:hover:text-teal-100">
+                  See everything I&apos;ve built with in the repository map →
+                </a>
               </div>
-              <div className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-10 grid gap-8 sm:grid-cols-3">
                 {skillGroups.map((group) => (
                   <div key={group.title}>
                     <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">{group.title}</h3>
@@ -642,7 +667,7 @@ export default function Home() {
                       {group.items.map((item) => (
                         <li
                           key={item}
-                          className="rounded-md border border-gray-200 bg-white px-2.5 py-1 text-sm text-gray-700 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-300"
+                          className="rounded-md border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-200"
                         >
                           {item}
                         </li>
@@ -651,6 +676,9 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+              <p className="mt-8 text-sm leading-6 text-gray-500 dark:text-gray-400">
+                Also used: {alsoUsed.join(", ")} and more.
+              </p>
             </div>
           </section>
 
