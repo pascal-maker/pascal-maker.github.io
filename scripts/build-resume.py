@@ -119,10 +119,9 @@ story.append(job(
     "improved how well the tools performed."))
 story.append(job(
     "AI Intern", "Jun 2025", "EasyPost Belgium · Ghent",
-    "I developed a camera-based system that spots irregularities on a logistics production line, so problems "
-    "are caught early instead of by hand. I built and tested it in a short time, working through several "
-    "rounds of improvements until it ran reliably. It is still in use today, regularly collecting new images "
-    "and flagging anything unusual."))
+    "I built Postman Detective, a camera-based system that catches irregularities on a logistics line early "
+    "instead of by hand. The team still runs it every month: they retrained it on newer data, expanded the "
+    "reporting and now run it across all customers in one day, and it feeds data into a new project."))
 story.append(job(
     "Founder", "Sep 2021 – Jun 2024", "Lovia App · Ghent",
     "I built Lovia, a social discovery app for university students. It started as “could I actually build "
