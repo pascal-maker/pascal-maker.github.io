@@ -60,6 +60,8 @@ export const workItems = [
     description:
       "A Dutch voice and chat assistant that checks Belgian household energy contracts: upload a bill, compare verified tariffs and see estimated savings with sources.",
     href: "https://ask-karen.framer.website/",
+    // The Framer site is built with JavaScript, so agents that only fetch HTML see an empty page.
+    agentHref: "https://pascal-maker-belgian-energy-voice-assistant.hf.space/llms.txt",
     tags: ["Agents", "FastAPI", "Voice"],
     cta: "Try Karen live",
   },
