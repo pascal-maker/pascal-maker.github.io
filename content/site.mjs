@@ -8,7 +8,10 @@ import repositoryGraphStats from "../public/knowledge-graphs/pascal-maker-repos-
 export const siteUrl = "https://pascal-maker.github.io/";
 export const email = "pascal-musa@hotmail.com";
 export const linkedInUrl = "https://be.linkedin.com/in/pascal-musabyimana-573b66178";
-export const resumeHref = "/Pascal_Musabyimana_Resume_EN.pdf";
+// The one public resume address. Every link on the site uses it; /resume and /cv redirect to it.
+export const resumeHref = "/resume.pdf";
+// The file scripts/build-resume.py writes. The build copies it to resumeHref; the old name keeps working for old links.
+export const resumeSourceFile = "/Pascal_Musabyimana_Resume_EN.pdf";
 export const repoMapHref = "/knowledge-graphs/pascal-maker-repos.html";
 
 export const profile = {
