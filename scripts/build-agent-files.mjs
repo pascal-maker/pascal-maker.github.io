@@ -25,6 +25,7 @@ import {
   profile,
   repoMapHref,
   resumeHref,
+  resumeSourceFile,
   services,
   siteDescription,
   siteUrl,
@@ -265,5 +266,5 @@ write("index.md", indexMd);
 write("resume.json", JSON.stringify(resumeJson, null, 2));
 write("knowledge-graphs/pascal-maker-repos.md", repoMapMd);
 write("sitemap.xml", sitemapXml);
-copyFileSync(join(publicDir, resumeHref.slice(1)), join(publicDir, "resume.pdf"));
-console.log("agent files: copied the resume to public/resume.pdf");
+copyFileSync(join(publicDir, resumeSourceFile.slice(1)), join(publicDir, resumeHref.slice(1)));
+console.log(`agent files: copied the resume to public${resumeHref}`);
