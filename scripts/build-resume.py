@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate public/Pascal_Musabyimana_Resume_EN.pdf (ReportLab + Carlito)."""
+import re
 import sys
 from pathlib import Path
 
@@ -45,22 +46,38 @@ bullet_s = S("bullet", fontSize=10, leading=13.2)
 W = A4[0] - 120  # 60pt side margins
 
 
+# A plain-markdown copy of the resume (public/resume.md) is built from the same calls, for AI agents and
+# language models that read text more reliably than PDF.
+md = []
+
+
+def to_md(text):
+    text = re.sub(r'<a href="([^"]+)"[^>]*>(.*?)</a>', r"[\2](\1)", text)
+    text = re.sub(r'<font name="Carlito-Bold">(.*?)</font>', r"**\1**", text)
+    text = re.sub(r"</?b>", "**", text)
+    text = re.sub(r"</?i>", "*", text)
+    return text.replace("&nbsp;", " ").replace("&amp;", "&")
+
+
 def link(url, text=None):
     return f'<a href="{url}" color="{LINK}">{text or url}</a>'
 
 
 def section(title):
+    md.append(f"\n## {title.title()}\n")
     return [Spacer(1, 11), Paragraph(title, sec_s), Spacer(1, 2),
             HRFlowable(width="100%", thickness=0.8, color=TEAL, spaceAfter=6)]
 
 
 def bullets(items):
+    md.extend(f"- {to_md(i)}" for i in items)
     return ListFlowable([ListItem(Paragraph(i, bullet_s), leftIndent=14, bulletColor=INK) for i in items],
                         bulletType="bullet", start="\u2022", bulletFontName="Helvetica", bulletFontSize=10,
                         leftIndent=14)
 
 
 def job(role, date, org, text, bullet_items=None):
+    md.append(f"\n### {to_md(role)} — {to_md(org)}\n*{date}*\n\n{to_md(text)}\n")
     head = Table([[Paragraph(role, role_s), Paragraph(date, date_s)]], colWidths=[W - 130, 130])
     head.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
                               ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
@@ -72,27 +89,35 @@ def job(role, date, org, text, bullet_items=None):
 
 
 def project(title, sub, items):
+    md.append(f"\n### {to_md(title)} — {to_md(sub)}\n")
     return KeepTogether([
         Paragraph(f'<font name="Carlito-Bold">{title}</font> | {sub}', body_s),
         Spacer(1, 1), bullets(items), Spacer(1, 6)])
 
 
+def para(text):
+    md.append(f"\n{to_md(text)}")
+    return Paragraph(text, body_s)
+
+
 story = []
+contact = ("Ghent, Belgium &nbsp;|&nbsp; +32 456 18 01 34 &nbsp;|&nbsp; pascal-musa@hotmail.com &nbsp;|&nbsp; "
+           + link("https://pascal-maker.github.io", "pascal-maker.github.io") + " &nbsp;|&nbsp; "
+           + link("https://www.linkedin.com/in/pascal-musabyimana-573b66178",
+                  "linkedin.com/in/pascal-musabyimana-573b66178") + " &nbsp;|&nbsp; "
+           + link("https://github.com/pascal-maker", "github.com/pascal-maker"))
+md += ["# Pascal Musabyimana", "", "AI engineering · Agents & automation · Computer vision", "", to_md(contact), "",
+       "PDF version: https://pascal-maker.github.io/resume.pdf"]
 story += [Paragraph("PASCAL MUSABYIMANA", name_s),
           Paragraph("AI ENGINEERING · AGENTS &amp; AUTOMATION · COMPUTER VISION", tag_s), Spacer(1, 3),
-          Paragraph(
-              "Ghent, Belgium &nbsp;|&nbsp; +32 456 18 01 34 &nbsp;|&nbsp; pascal-musa@hotmail.com &nbsp;|&nbsp; "
-              + link("https://pascal-maker.github.io", "pascal-maker.github.io") + " &nbsp;|&nbsp; "
-              + link("https://www.linkedin.com/in/pascal-musabyimana-573b66178",
-                     "linkedin.com/in/pascal-musabyimana-573b66178") + " &nbsp;|&nbsp; "
-              + link("https://github.com/pascal-maker", "github.com/pascal-maker"), contact_s),
+          Paragraph(contact, contact_s),
           Spacer(1, 4), HRFlowable(width="100%", thickness=0.6, color=RULE)]
 
 story += section("PROFILE")
-story.append(Paragraph(
+story.append(para(
     "AI engineer who turns business problems into working tools, from LLM agents and workflow automation to "
     "computer vision. Currently at Bicobel, building dashboards and automating processes where the work "
-    "actually happens: on the production floor.", body_s))
+    "actually happens: on the production floor."))
 
 story += section("EXPERIENCE")
 story.append(job(
@@ -182,16 +207,20 @@ for label, text in [
                      "KPI dashboards, Docker, GitHub Actions, GCP, Firebase, Hugging Face Spaces"),
 ]:
     story.append(Paragraph(f'<font name="Carlito-Bold">{label}:</font> {text}', body_s))
+    md.append(f"- **{label}:** {to_md(text)}")
     story.append(Spacer(1, 1.5))
 
 story += section("EDUCATION")
 story.append(bullets(["Ghent University — BSc Public Administration", "Howest — Creative Technology &amp; AI"]))
 
 story += section("INTERESTS")
-story.append(Paragraph("AI &amp; machine learning, startups &amp; venture building, computer vision, data "
-                       "science, macroeconomics, calisthenics.", body_s))
+story.append(para("AI &amp; machine learning, startups &amp; venture building, computer vision, data "
+                  "science, macroeconomics, calisthenics."))
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "public/Pascal_Musabyimana_Resume_EN.pdf")
 SimpleDocTemplate(str(out), pagesize=A4, leftMargin=60, rightMargin=60, topMargin=38, bottomMargin=38,
                   title="Pascal Musabyimana — Resume", author="Pascal Musabyimana").build(story)
 print("wrote", out)
+md_out = out.with_name("resume.md")
+md_out.write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(md)).strip() + "\n", encoding="utf-8")
+print("wrote", md_out)

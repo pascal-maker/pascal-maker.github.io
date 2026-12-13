@@ -1,3 +1,6 @@
+# Humans and AI agents are both welcome here.
+# Start with https://pascal-maker.github.io/llms.txt for a plain-text summary,
+# or https://pascal-maker.github.io/resume.md for the resume as Markdown.
 User-agent: *
 Allow: /
 

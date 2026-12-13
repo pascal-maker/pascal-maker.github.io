@@ -28,12 +28,25 @@ import brainTumorDetection from "../public/braintumordetection.jpg";
 import repoMapPreview from "../public/repo-map.jpg";
 import karenPreview from "../public/karen-preview.jpg";
 import trissPreview from "../public/triss-preview.jpg";
-import repositoryGraphStats from "../public/knowledge-graphs/pascal-maker-repos-stats.json";
+import {
+  alsoUsed,
+  education,
+  email,
+  experienceItems as experienceContent,
+  linkedInUrl,
+  organizations as organizationContent,
+  profile,
+  resumeHref,
+  services as serviceContent,
+  siteDescription,
+  siteTitle,
+  siteUrl,
+  skillGroups,
+  socialLinks as socialLinkContent,
+  workItems as workContent,
+  workSteps,
+} from "../content/site.mjs";
 
-const siteUrl = "https://pascal-maker.github.io/";
-const email = "pascal-musa@hotmail.com";
-const linkedInUrl = "https://be.linkedin.com/in/pascal-musabyimana-573b66178";
-const resumeHref = "/Pascal_Musabyimana_Resume_EN.pdf";
 const formspreeFormId = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || "formspree-form-id-not-configured";
 
 const navigationItems = [
@@ -45,22 +58,17 @@ const navigationItems = [
   { label: "Contact", href: "#contact" },
 ];
 
-const socialLinks = [
-  { label: "LinkedIn", href: linkedInUrl, icon: AiFillLinkedin },
-  { label: "GitHub", href: "https://github.com/pascal-maker", icon: AiFillGithub },
-  { label: "Hugging Face", href: "https://huggingface.co/pascal-maker", icon: SiHuggingface },
-  { label: "X", href: "https://x.com/pascalmusa51964?s=11", icon: FaXTwitter },
-  { label: "Goodreads", href: "https://www.goodreads.com/user/show/130555452-pascal-musabyimana", icon: SiGoodreads },
-  { label: "Email", href: `mailto:${email}`, icon: FaEnvelope },
-];
+// Presentation only: icons, images and logo sizes. All text lives in content/site.mjs.
+const socialIcons = { LinkedIn: AiFillLinkedin, GitHub: AiFillGithub, "Hugging Face": SiHuggingface, X: FaXTwitter, Goodreads: SiGoodreads, Email: FaEnvelope };
+const socialLinks = socialLinkContent.map((link) => ({ ...link, icon: socialIcons[link.label] }));
 
-const organizations = [
-  { name: "Bicobel", image: bicobelLogo, href: "https://www.bicobel.be/", size: "h-12" },
-  { name: "Het Veer", image: hetVeerLogo, href: "https://www.het-veer.be/", size: "h-10" },
-  { name: "Off the Radar", href: "https://off-the-radar.com/" },
-  { name: "Sweetspot", image: sweetspotLogo, href: "https://sweetspotexperts.com/", size: "h-11" },
-  { name: "EasyPost", image: easypostLogo, href: "https://www.easypost.eu/nl-BE", size: "h-9" },
-];
+const organizationLogos = {
+  Bicobel: { image: bicobelLogo, size: "h-12" },
+  "Het Veer": { image: hetVeerLogo, size: "h-10" },
+  Sweetspot: { image: sweetspotLogo, size: "h-11" },
+  EasyPost: { image: easypostLogo, size: "h-9" },
+};
+const organizations = organizationContent.map((organization) => ({ ...organization, ...organizationLogos[organization.name] }));
 
 function OffTheRadarMark() {
   return (
@@ -71,164 +79,27 @@ function OffTheRadarMark() {
   );
 }
 
-const workItems = [
-  {
-    title: "EnergyAgent Karen",
-    label: "AI agent · Live",
-    description:
-      "A Dutch voice and chat assistant that checks Belgian household energy contracts: upload a bill, compare verified tariffs and see estimated savings with sources.",
-    href: "https://ask-karen.framer.website/",
-    image: karenPreview,
-    alt: "Karen's start screen: a greeting, today's wholesale electricity price and suggested questions",
-    tags: ["Agents", "FastAPI", "Voice"],
-    cta: "Try Karen live",
-  },
-  {
-    title: "Repository map",
-    label: "Built with Graphify",
-    description: `My GitHub as one interactive graph: ${repositoryGraphStats.repos} repositories, ${repositoryGraphStats.files} files and ${repositoryGraphStats.libraries} shared libraries. Click anything to see how it connects.`,
-    href: "/knowledge-graphs/pascal-maker-repos.html",
-    image: repoMapPreview,
-    alt: "Repository map: colored clusters of files per repository around shared libraries",
-    tags: ["Graphify", "Knowledge graphs", "Canvas"],
-  },
-  {
-    title: "Triss Facility website",
-    label: "WordPress",
-    description: "Updated the company website during my time at Het Veer, working in WordPress with Codex to speed up content and layout changes.",
-    href: "https://trissfacility.klant.kastro.be/",
-    image: trissPreview,
-    alt: "Triss Facility homepage: housing, facilities and knowledge network within Groep Het Veer",
-    tags: ["WordPress", "Codex"],
-  },
-  {
-    title: "FC Berdi player & ball detection",
-    label: "Computer vision",
-    description:
-      "Filmed an indoor-soccer match, labeled a custom dataset in Roboflow and trained YOLOv8 to detect players and the ball on frames and full video.",
-    href: "https://universe.roboflow.com/pascalmaker/fcberdi",
-    image: portfolioVisionDemo,
-    video: "/fcberdi-detection.mp4",
-    alt: "Player and ball detection on FC Berdi indoor soccer match footage",
-    tags: ["YOLOv8", "Roboflow", "ClearML"],
-  },
-  {
-    title: "Brain tumor detection: YOLOv8 vs SAM 2",
-    label: "Medical imaging",
-    description: "A proof of concept comparing object detection and segmentation on MRI scans, written up on Medium.",
-    href: "https://medium.com/@pascalmusa/brain-tumor-detection-yolov8-vs-sam-2-7a19ad44efb4",
-    image: brainTumorDetection,
-    alt: "Brain tumor detection model output on MRI scans",
-    tags: ["YOLOv8", "SAM 2", "Hugging Face"],
-  },
-];
+const workMedia = {
+  karen: { image: karenPreview, alt: "Karen's start screen: a greeting, today's wholesale electricity price and suggested questions" },
+  "repo-map": { image: repoMapPreview, alt: "Repository map: colored clusters of files per repository around shared libraries" },
+  triss: { image: trissPreview, alt: "Triss Facility homepage: housing, facilities and knowledge network within Groep Het Veer" },
+  "fc-berdi": { image: portfolioVisionDemo, video: "/fcberdi-detection.mp4", alt: "Player and ball detection on FC Berdi indoor soccer match footage" },
+  "brain-tumor": { image: brainTumorDetection, alt: "Brain tumor detection model output on MRI scans" },
+};
+const workItems = workContent.map((item) => ({ ...item, ...workMedia[item.id] }));
 
-const services = [
-  {
-    title: "AI agents & automation",
-    description: "Agents and workflow automation that take repetitive work off a team's plate, from internal tools to voice and chat assistants.",
-    tools: "Claude Code · Codex · MCP · Python · FastAPI",
-    icon: HiOutlineCpuChip,
-  },
-  {
-    title: "Dashboards & data",
-    description: "Dashboards, KPI reporting and data flows that turn ERP and production data into decisions people can act on.",
-    tools: "Python · SQL · ERP data · KPI reporting",
-    icon: HiOutlineChartBar,
-  },
-  {
-    title: "Computer vision prototypes",
-    description: "Fast proofs of concept for detection and segmentation that show whether a vision idea holds up on real footage.",
-    tools: "YOLOv8 · SAM 2 · OpenCV · Roboflow",
-    icon: HiOutlineEye,
-  },
-  {
-    title: "Websites",
-    description: "Focused sites and landing pages that explain what you do clearly and give people an easy way to get in touch.",
-    tools: "Next.js · React · WordPress",
-    icon: HiOutlineGlobeAlt,
-  },
-];
+const serviceIcons = { agents: HiOutlineCpuChip, data: HiOutlineChartBar, vision: HiOutlineEye, websites: HiOutlineGlobeAlt };
+const services = serviceContent.map((service) => ({ ...service, icon: serviceIcons[service.id] }));
 
-const skillGroups = [
-  {
-    title: "AI & agents",
-    items: ["Claude Code", "OpenAI Agents SDK", "PydanticAI", "MCP", "Langfuse", "Ollama"],
-  },
-  {
-    title: "Computer vision",
-    items: ["PyTorch", "YOLOv8", "SAM 2", "OpenCV"],
-  },
-  {
-    title: "Build & ship",
-    items: ["Python", "TypeScript", "SQL", "FastAPI", "Next.js", "Docker"],
-  },
-];
-
-const alsoUsed = ["LangChain", "AutoGen", "smolagents", "Agno", "Gemini", "llama.cpp", "MLX", "Gradio", "Streamlit", "PostgreSQL", "WordPress"];
-
-const workSteps = [
-  { title: "Intro call", description: "20 minutes. You explain the problem and I tell you honestly whether AI is the right tool for it." },
-  { title: "Clear scope", description: "We agree on one concrete deliverable, so you know exactly what you get before I start." },
-  { title: "Prototype first", description: "You get something you can click through early, and we improve it based on real use." },
-];
-
-const experienceItems = [
-  {
-    period: "Oct 2026 – Present",
-    role: "AI Engineer",
-    organization: "Bicobel NV",
-    logo: bicobelLogo,
-    description:
-      "Exploring the intersection of AI, data and our DBFACT ERP system. Building dashboards, automating business processes and creating internal tools, balancing orchestrating AI agents with walking the production floor to find where things can improve. Turns out, a little too much chocolate is just about right.",
-  },
-  {
-    period: "Sep 2026 – Oct 2026",
-    role: "AI Specialist",
-    organization: "Het Veer",
-    logo: hetVeerLogo,
-    description:
-      "Used AI across ERP systems, dashboards, surveys, KPI reporting, process automation and data analysis, helped colleagues adopt AI tools, and updated the company website with WordPress and Codex.",
-  },
-  {
-    period: "Jun 2026",
-    role: "Volunteer",
-    organization: "Off the Radar",
-    logo: offTheRadarLogo,
-    logoFill: true,
-    description:
-      "Helped organize an invitation-only AI gathering in Brussels end to end, with speakers from Anthropic, OpenAI, Mistral, Google DeepMind, AWS and ElevenLabs.",
-  },
-  {
-    period: "Nov 2025 – Mar 2026",
-    role: "AI Solution Engineer",
-    organization: "Sweetspot Experts",
-    logo: sweetspotLogo,
-    description: "Built AI solutions and internal tools while experimenting with ontologies, semantic chunking and rapid prototyping.",
-  },
-  {
-    period: "Jun 2025",
-    role: "AI Intern",
-    organization: "EasyPost Belgium",
-    logo: easypostLogo,
-    description:
-      "Built Postman Detective, a computer-vision system that flags irregularities on a logistics line. It is still used every month: the team has retrained it on newer data, expanded its reporting and now runs it across all customers in a single day, and it also supplies data for a new project.",
-  },
-  {
-    period: "2021 – 2024",
-    role: "Founder",
-    organization: "Lovia",
-    logo: loviaIcon,
-    description:
-      "Founded and bootstrapped Lovia, an Android and iOS app for meeting students, covering UX, beta testing, GDPR and MVP validation. The app has since been taken off the stores, but the original Android build is still archived on APKPure.",
-    href: "https://apkpure.com/lovia/com.lovialove",
-    linkLabel: "See the archived Android build",
-  },
-];
-
-const siteTitle = "Pascal Musabyimana | AI Engineer";
-const siteDescription =
-  "Pascal Musabyimana is an AI engineer building agents, dashboards, automation and computer-vision prototypes. Currently AI Engineer at Bicobel.";
+const experienceLogos = {
+  bicobel: { logo: bicobelLogo },
+  "het-veer": { logo: hetVeerLogo },
+  "off-the-radar": { logo: offTheRadarLogo, logoFill: true },
+  sweetspot: { logo: sweetspotLogo },
+  easypost: { logo: easypostLogo },
+  lovia: { logo: loviaIcon },
+};
+const experienceItems = experienceContent.map((item) => ({ ...item, ...experienceLogos[item.id] }));
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -247,10 +118,45 @@ const personJsonLd = {
   mainEntityOfPage: siteUrl,
   sameAs: socialLinks.filter((link) => link.label !== "Email").map((link) => link.href),
   knowsAbout: ["Artificial Intelligence", "AI Agents", "OpenAI Agents SDK", "PydanticAI", "Model Context Protocol", "Automation", "Computer Vision", "YOLOv8", "SAM 2", "FastAPI", "Next.js", "Dashboards"],
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Howest University of Applied Sciences",
-  },
+  alumniOf: education.map((item) => ({ "@type": "CollegeOrUniversity", name: item.institution })),
+  homeLocation: { "@type": "Place", name: profile.location },
+  subjectOf: [
+    {
+      "@type": "DigitalDocument",
+      name: "Pascal Musabyimana resume (PDF)",
+      encodingFormat: "application/pdf",
+      url: `${siteUrl}resume.pdf`,
+    },
+    {
+      "@type": "DigitalDocument",
+      name: "Pascal Musabyimana resume (Markdown)",
+      encodingFormat: "text/markdown",
+      url: `${siteUrl}resume.md`,
+    },
+  ],
+  makesOffer: serviceContent.map((service) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: service.title, description: service.description },
+  })),
+};
+
+const workJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": `${siteUrl}#work`,
+  name: "Selected work",
+  itemListElement: workContent.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "CreativeWork",
+      name: item.title,
+      description: item.description,
+      url: item.href.startsWith("/") ? `${siteUrl}${item.href.slice(1)}` : item.href,
+      keywords: item.tags.join(", "),
+      creator: { "@id": `${siteUrl}#pascal-musabyimana` },
+    },
+  })),
 };
 
 const websiteJsonLd = {
@@ -273,7 +179,7 @@ const profilePageJsonLd = {
   mainEntity: { "@id": `${siteUrl}#pascal-musabyimana` },
 };
 
-const structuredData = [personJsonLd, websiteJsonLd, profilePageJsonLd];
+const structuredData = [personJsonLd, websiteJsonLd, profilePageJsonLd, workJsonLd];
 
 const container = "mx-auto w-full max-w-5xl px-5 sm:px-8";
 const sectionTitle = "text-2xl font-semibold tracking-tight text-gray-950 dark:text-white sm:text-3xl";
@@ -386,6 +292,9 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="alternate" type="text/markdown" href="/index.md" title="This page as Markdown" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for language models (llms.txt)" />
+        <link rel="alternate" type="application/json" href="/resume.json" title="Resume (JSON Resume)" />
         <link rel="me" href="https://github.com/pascal-maker" />
         <link rel="me" href={linkedInUrl} />
         <link rel="me" href="https://huggingface.co/pascal-maker" />
@@ -574,7 +483,7 @@ export default function Home() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <h2 className={sectionTitle}>Services</h2>
                 <p className="max-w-md text-sm text-gray-500 dark:text-gray-400 sm:text-right">
-                  For SMEs and teams that want to try AI on a real problem. Available for side projects alongside my role at Bicobel.
+                  {profile.audience} {profile.availability}
                 </p>
               </div>
               <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 dark:border-gray-800 dark:bg-gray-800 sm:grid-cols-2">
@@ -587,7 +496,7 @@ export default function Home() {
                       <h3 className="font-semibold text-gray-950 dark:text-white">{service.title}</h3>
                     </div>
                     <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-300">{service.description}</p>
-                    <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">{service.tools}</p>
+                    <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">{service.tools.join(" · ")}</p>
                   </div>
                 ))}
               </div>
@@ -686,14 +595,9 @@ export default function Home() {
               <div className="grid gap-8 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-16">
                 <h2 className={sectionTitle}>About</h2>
                 <div className="max-w-2xl space-y-5 leading-7 text-gray-600 dark:text-gray-300">
-                  <p>
-                    I studied Creative Technology &amp; AI at Howest and Public Administration at Ghent University. My strongest work is turning early
-                    ideas into concrete prototypes that can be shown, tested and improved, and then explaining them clearly to the people who use them.
-                  </p>
-                  <p>
-                    Outside of work I follow startups, macroeconomics and calisthenics, and I helped organize Off the Radar, one of the biggest
-                    invite-only AI events in Belgium.
-                  </p>
+                  {profile.about.map((paragraph) => (
+                    <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                  ))}
                 </div>
               </div>
             </div>
@@ -703,7 +607,7 @@ export default function Home() {
             <div className={`${container} text-center`}>
               <h2 className={sectionTitle}>Let&apos;s talk</h2>
               <p className="mx-auto mt-3 max-w-lg text-gray-600 dark:text-gray-300">
-                Have an AI or computer-vision idea you want to test, or just want to say hi? Email is the fastest route.
+                {profile.contactNote}
               </p>
 
               {!isContactFormConfigured ? (
@@ -769,7 +673,13 @@ export default function Home() {
 
         <footer className="border-t border-gray-100 py-8 text-sm text-gray-500 dark:border-gray-900 dark:text-gray-400">
           <div className={`${container} flex flex-col items-center justify-between gap-4 sm:flex-row`}>
-            <p>&copy; {new Date().getFullYear()} Pascal Musabyimana</p>
+            <p>
+              &copy; {new Date().getFullYear()} Pascal Musabyimana
+              <span className="mx-2" aria-hidden="true">·</span>
+              <a href="/llms.txt" className="hover:text-teal-700 dark:hover:text-teal-300" title="Plain-text summary for AI agents">
+                For AI agents
+              </a>
+            </p>
             <SocialIcons className="text-lg" />
           </div>
         </footer>
