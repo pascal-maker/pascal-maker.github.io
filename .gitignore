@@ -42,3 +42,5 @@ next-env.d.ts
 /public/resume.pdf
 /public/sitemap.xml
 /public/knowledge-graphs/pascal-maker-repos.md
+/public/resume/
+/public/cv/

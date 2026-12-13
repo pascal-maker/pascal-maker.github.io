@@ -10,7 +10,7 @@
 //
 // All of these are build output and ignored by git. public/resume.md is written by scripts/build-resume.py together with the PDF.
 
-import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -268,3 +268,24 @@ write("knowledge-graphs/pascal-maker-repos.md", repoMapMd);
 write("sitemap.xml", sitemapXml);
 copyFileSync(join(publicDir, resumeSourceFile.slice(1)), join(publicDir, resumeHref.slice(1)));
 console.log(`agent files: copied the resume to public${resumeHref}`);
+
+// /resume and /cv are Next pages (pages/resume.js, pages/cv.js). GitHub Pages serves /resume/ (with a slash)
+// from resume/index.html instead, so write the same redirect there too.
+const resumeUrl = absolute(resumeHref);
+const redirectHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume | ${profile.name}</title>
+<meta http-equiv="refresh" content="0; url=${resumeHref}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${resumeUrl}">
+</head>
+<body style="font-family: system-ui, sans-serif; padding: 2rem">
+<p>Opening the resume… If nothing happens, go to <a href="${resumeHref}">${resumeUrl}</a>. A plain-text version is at <a href="/resume.md">/resume.md</a>.</p>
+</body>
+</html>`;
+for (const alias of ["resume", "cv"]) {
+  mkdirSync(join(publicDir, alias), { recursive: true });
+  write(`${alias}/index.html`, redirectHtml);
+}
