@@ -2,6 +2,7 @@
 // Runs before `next build` (see package.json), so these files never drift from the homepage text.
 //
 //   public/llms.txt                                   short summary + links (https://llmstxt.org)
+//   public/llms-full.txt                              homepage + resume + repository map in one file
 //   public/index.md                                   the whole homepage as markdown
 //   public/resume.json                                resume in the JSON Resume schema (https://jsonresume.org)
 //   public/resume.pdf                                 stable alias of the PDF resume
@@ -48,6 +49,7 @@ const write = (relativePath, text) => {
 const urls = {
   home: siteUrl,
   llms: absolute("/llms.txt"),
+  llmsFull: absolute("/llms-full.txt"),
   markdown: absolute("/index.md"),
   resumePdf: absolute("/resume.pdf"),
   resumeMd: absolute("/resume.md"),
@@ -79,6 +81,7 @@ ${agentNote}
 ## Portfolio
 - [Homepage](${urls.home}): Work, services, experience and stack.
 - [Homepage as Markdown](${urls.markdown}): Everything on the homepage in one text file.
+- [Everything in one file](${urls.llmsFull}): Homepage, full resume and repository map together, for agents that want a single fetch.
 ${workItems.map((item) => `- [${item.title}](${absolute(item.href)}): ${item.description}`).join("\n")}
 - [Repository map as text](${urls.repoMapMd}): The repositories and shared libraries behind the map, as Markdown.
 
@@ -249,6 +252,7 @@ const sitemapEntries = [
   { loc: urls.resumeMd, priority: "0.6" },
   { loc: urls.markdown, priority: "0.5" },
   { loc: urls.llms, priority: "0.5" },
+  { loc: urls.llmsFull, priority: "0.4" },
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -262,6 +266,15 @@ ${sitemapEntries
 `;
 
 write("llms.txt", llmsTxt);
+// llms-full.txt: the homepage, the full resume and the repository map in one file.
+const resumeMd = readFileSync(join(publicDir, "resume.md"), "utf8");
+const llmsFullTxt = [
+  `<!-- ${profile.name}: all content in one file. Sources: ${urls.markdown}, ${urls.resumeMd}, ${urls.repoMapMd}. Built ${today}. -->`,
+  indexMd,
+  resumeMd,
+  repoMapMd,
+].map((part) => part.trim()).join("\n\n---\n\n");
+write("llms-full.txt", llmsFullTxt);
 write("index.md", indexMd);
 write("resume.json", JSON.stringify(resumeJson, null, 2));
 write("knowledge-graphs/pascal-maker-repos.md", repoMapMd);
