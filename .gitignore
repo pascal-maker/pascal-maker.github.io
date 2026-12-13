@@ -34,3 +34,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# machine-readable files generated from content/site.mjs on every build (scripts/build-agent-files.mjs)
+/public/llms.txt
+/public/index.md
+/public/resume.json
+/public/resume.pdf
+/public/sitemap.xml
+/public/knowledge-graphs/pascal-maker-repos.md
