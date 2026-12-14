@@ -8,7 +8,7 @@ PDF version: https://pascal-maker.github.io/resume.pdf
 
 ## Profile
 
-AI engineer who turns business problems into working tools, from LLM agents and workflow automation to computer vision. Currently at Bicobel, building dashboards and automating processes where the work actually happens: on the production floor.
+AI engineer who turns business problems into working tools that stay in use. **Postman Detective**, the computer-vision system I built at EasyPost in 2025, still runs every month across all of their customers, retrained on new data and feeding a new project. Currently at Bicobel, building dashboards and automating processes where the work actually happens: on the production floor.
 
 ## Experience
 
@@ -35,7 +35,7 @@ I built AI solutions and internal tools to automate consulting workflows. Along 
 ### AI Intern — EasyPost Belgium · Ghent
 *Jun 2025*
 
-I built Postman Detective, a camera-based system that catches irregularities on a logistics line early instead of by hand. The team still runs it every month: they retrained it on newer data, expanded the reporting and now run it across all customers in one day, and it feeds data into a new project.
+I built Postman Detective, a camera-based system that catches irregularities on a logistics line early instead of by hand, and handed it over so the team could keep running and improving it on their own.
 
 ### Founder — Lovia App · Ghent
 *Sep 2021 – Jun 2024*
