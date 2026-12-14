@@ -82,7 +82,13 @@ ${agentNote}
 - [Homepage](${urls.home}): Work, services, experience and stack.
 - [Homepage as Markdown](${urls.markdown}): Everything on the homepage in one text file.
 - [Everything in one file](${urls.llmsFull}): Homepage, full resume and repository map together, for agents that want a single fetch.
-${workItems.map((item) => `- [${item.title}](${absolute(item.href)}): ${item.description}`).join("\n")}
+${workItems
+  .map((item) => {
+    const line = `- [${item.title}](${absolute(item.href)}): ${item.description}`;
+    if (!item.agentHref) return line;
+    return `${line}\n- [${item.title} for agents](${item.agentHref}): What it does and how to call its API, in plain text. Use this instead of the live site, which needs JavaScript.`;
+  })
+  .join("\n")}
 - [Repository map as text](${urls.repoMapMd}): The repositories and shared libraries behind the map, as Markdown.
 
 ## Services
@@ -114,7 +120,7 @@ Worked with: ${organizations.map((org) => `[${org.name}](${org.href})`).join(", 
 ${workItems
   .map(
     (item) =>
-      `### [${item.title}](${absolute(item.href)})\n*${item.label}*\n\n${item.description}\n\nTags: ${item.tags.join(", ")}`,
+      `### [${item.title}](${absolute(item.href)})\n*${item.label}*\n\n${item.description}\n\n${item.agentHref ? `For agents: [llms.txt](${item.agentHref})\n\n` : ""}Tags: ${item.tags.join(", ")}`,
   )
   .join("\n\n")}
 
