@@ -115,9 +115,10 @@ story += [Paragraph("PASCAL MUSABYIMANA", name_s),
 
 story += section("PROFILE")
 story.append(para(
-    "AI engineer who turns business problems into working tools, from LLM agents and workflow automation to "
-    "computer vision. Currently at Bicobel, building dashboards and automating processes where the work "
-    "actually happens: on the production floor."))
+    "AI engineer who turns business problems into working tools that stay in use. <b>Postman Detective</b>, the "
+    "computer-vision system I built at EasyPost in 2025, still runs every month across all of their customers, "
+    "retrained on new data and feeding a new project. Currently at Bicobel, building dashboards and automating "
+    "processes where the work actually happens: on the production floor."))
 
 story += section("EXPERIENCE")
 story.append(job(
@@ -145,8 +146,7 @@ story.append(job(
 story.append(job(
     "AI Intern", "Jun 2025", "EasyPost Belgium · Ghent",
     "I built Postman Detective, a camera-based system that catches irregularities on a logistics line early "
-    "instead of by hand. The team still runs it every month: they retrained it on newer data, expanded the "
-    "reporting and now run it across all customers in one day, and it feeds data into a new project."))
+    "instead of by hand, and handed it over so the team could keep running and improving it on their own."))
 story.append(job(
     "Founder", "Sep 2021 – Jun 2024", "Lovia App · Ghent",
     "I built Lovia, a social discovery app for university students. It started as “could I actually build "
